@@ -76,8 +76,7 @@ const localGuides = [
   <header class="service-header">
     <div class="container nav">
       <a class="brand" href="/" aria-label="Niğde Dekorasyon ana sayfa">
-        <span class="brand-mark"></span>
-        <strong>Niğde Dekorasyon</strong>
+        <img src="/logos/nigde-dekorasyon-logo-renkli.svg" alt="Niğde Dekorasyon" />
       </a>
       <nav aria-label="Hizmetler menüsü">
         <a href="/">Ana Sayfa</a>
@@ -199,38 +198,14 @@ const localGuides = [
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: #073d59;
-    font-size: 25px;
-    font-weight: 900;
+    width: 218px;
+    height: 68px;
   }
 
-  .brand-mark {
-    position: relative;
-    width: 46px;
-    height: 38px;
-  }
-
-  .brand-mark::before,
-  .brand-mark::after {
-    position: absolute;
-    content: "";
-    width: 34px;
-    height: 8px;
-    border-radius: 6px;
-    transform: rotate(-38deg);
-  }
-
-  .brand-mark::before {
-    top: 8px;
-    left: 3px;
-    background: #ef5855;
-  }
-
-  .brand-mark::after {
-    top: 20px;
-    left: 13px;
-    background: #0b6387;
+  .brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   nav {
@@ -456,7 +431,8 @@ const localGuides = [
 
   @media (max-width: 620px) {
     .brand {
-      font-size: 19px;
+      width: 176px;
+      height: 55px;
     }
 
     .hero {

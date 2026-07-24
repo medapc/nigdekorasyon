@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap');
+      .logo-text { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; fill: #FFFFFF; }
+      .sub-text { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 11px; fill: #D1D5DB; letter-spacing: 4px; }
+      .logo-mark { fill: none; stroke: #FFFFFF; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <path class="logo-mark" d="M 145 110 L 145 30 L 215 110 L 215 30 A 40 40 0 0 1 215 110" />
+  <text x="200" y="170" class="logo-text" text-anchor="middle">Niğde Dekorasyon</text>
+  <text x="200" y="200" class="sub-text" text-anchor="middle">İÇ &amp; DIŞ MİMARİ</text>
+</svg>
