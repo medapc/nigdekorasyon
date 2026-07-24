@@ -1,0 +1,1304 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Niğde Dekorasyon | Alçı Sıva, Boya ve Duvar Kağıdı Ustası';
+const description =
+  'Niğde dekorasyon, alçı sıva, boya badana ve duvar kağıdı uygulaması için yerel usta ekibi. Temiz işçilik, hızlı keşif ve modern iç mekan çözümleri.';
+
+const phone = '+905555555555';
+const whatsapp = `https://wa.me/${phone.replace('+', '')}`;
+
+const heroServices = ['Alçı Sıva', 'Boya Badana', 'Duvar Kağıdı', 'İç Dekorasyon', 'Tavan Boya', 'Yüzey Tamiratı'];
+
+const features = [
+  ['250+', 'Renk Seçeneği'],
+  ['80+', 'Tamamlanan İş'],
+  ['Esnek', 'Teklif Planı'],
+  ['Ücretsiz', 'Keşif Desteği'],
+  ['7/24', 'WhatsApp İletişim'],
+];
+
+const progress = [
+  ['Alçı Sıva', '89%'],
+  ['Temiz İşçilik', '95%'],
+  ['Duvar Kağıdı', '82%'],
+  ['Zamanında Teslim', '93%'],
+];
+
+const projects = [
+  ['Duvar Kaplama Uygulaması', '/images/expert-wallpaper.png'],
+  ['Dekoratif Boyalı Duvar', '/images/project-paint.png'],
+  ['Boya Öncesi Hazırlık', '/images/about-interior.png'],
+  ['Ev Boyama Esasları', '/images/nigde-dekorasyon-hero.png'],
+];
+
+const steps = [
+  ['01', 'Hizmet Talebi', 'Fotoğraf, ölçü veya konum bilgisi alınır; işin kapsamı netleştirilir.'],
+  ['02', 'Keşif ve Plan', 'Yüzey durumu kontrol edilir, alçı, astar, boya veya kağıt ihtiyacı belirlenir.'],
+  ['03', 'Uygulama ve Teslim', 'Koruma yapılarak uygulama tamamlanır, alan temiz şekilde teslim edilir.'],
+];
+
+const testimonials = [
+  ['Murat A.', 'Niğde Merkez', 'Duvar kağıdı uygulaması temiz ve düzgün oldu. Ölçü ve teslim süreci gayet netti.'],
+  ['Selin K.', 'Bor', 'Salon boya ve alçı tamiratı için çalıştık. Renk önerileri çok yardımcı oldu.'],
+  ['Ahmet Y.', 'Ulukışla', 'İş yeri boyası planlanan zamanda bitti, etraf temiz bırakıldı.'],
+];
+
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <span class="top-info"><i>●</i> Niğde Merkez ve çevre ilçeler</span>
+      <span class="top-info"><i>✉</i> info@nigdedekorasyon.com</span>
+      <span class="top-social">Facebook&nbsp;&nbsp;&nbsp; Twitter&nbsp;&nbsp;&nbsp; Linkedin&nbsp;&nbsp;&nbsp; Instagram</span>
+    </div>
+  </header>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="Niğde Dekorasyon ana sayfa">
+        <span class="brand-mark"></span>
+        <strong>Niğde Dekorasyon</strong>
+      </a>
+      <nav aria-label="Ana menü">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="/hizmetlerimiz/">Hizmetler</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a class="quote-btn" href={whatsapp}>Teklif Al</a>
+    </div>
+  </header>
+
+  <main id="anasayfa">
+    <section class="hero">
+      <img src="/images/dyelex-style-hero.png" alt="Niğde dekorasyon boya ve duvar kağıdı salon uygulaması" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">Niğde Boya & Duvar Kağıdı</p>
+          <h1>Duvarlarınızı Daha Renkli ve Modern Yapıyoruz</h1>
+          <div class="hero-list">
+            {heroServices.map((item) => <span>{item}</span>)}
+          </div>
+          <a class="play-link" href={whatsapp} aria-label="WhatsApp ile iletişime geç">
+            <span>▶</span>
+            Uygulama Videosu
+          </a>
+        </div>
+        <article class="hero-card">
+          <span class="card-line"></span>
+          <h2>Salon Dekorasyonu</h2>
+          <p>
+            Boya, alçı sıva ve duvar kağıdı uygulamalarında yüzeyi doğru hazırlayıp temiz,
+            uzun ömürlü ve şık sonuç hedefliyoruz.
+          </p>
+          <dl>
+            <div><dt>Yıl</dt><dd>2026</dd></div>
+            <div><dt>Bölge</dt><dd>Niğde</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="hakkimizda" class="about section">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img class="about-main" src="/images/about-interior.png" alt="Dekoratif duvar boyama ve iç mekan hazırlığı" />
+          <img class="about-small" src="/images/project-paint.png" alt="Niğde boya ustası duvar uygulaması" />
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Niğde Dekorasyon Hakkında</p>
+          <h2 class="section-title">Evinizin Güzelliğini Bir Üst Seviyeye Taşıyoruz</h2>
+          <p class="lead">
+            Niğde dekorasyon işleri için alçı sıva, boya badana ve duvar kağıdı uygulamalarını
+            tek süreçte planlıyoruz. Duvarın ihtiyacını doğru okuyup malzemeyi, iş sırasını
+            ve teslim tarihini netleştiriyoruz.
+          </p>
+          <div class="success-row">
+            <div class="success-box">
+              <strong>36.792</strong>
+              <span>m² Uygulama Tecrübesi</span>
+            </div>
+            <ul>
+              <li>En iyi kalite standartları</li>
+              <li>Akıllı ve benzersiz duvar işleri</li>
+              <li>Yenilikçi duvar tasarımları</li>
+              <li>Temiz uygulama ve teslim</li>
+              <li>Kurulum ve söküm desteği</li>
+            </ul>
+          </div>
+          <div class="signature-row">
+            <div>
+              <strong>Niğde Dekorasyon Ekibi</strong>
+              <span>Alçı Sıva · Boya · Duvar Kağıdı</span>
+            </div>
+            <a class="dark-btn" href="/hizmetlerimiz/">Hizmetlerimiz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container feature-grid">
+        {features.map(([value, label]) => (
+          <article>
+            <span class="feature-icon"></span>
+            <strong>{value}</strong>
+            <p>{label}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="hizmetler" class="expertise section">
+      <div class="container expertise-grid">
+        <div class="expertise-copy">
+          <p class="eyebrow">Uzmanlık Alanımız</p>
+          <h2 class="section-title">Boya ve Duvar Kağıdı İşlerinde Deneyimli Ekibiz</h2>
+          <p class="lead">
+            Niğde duvar kağıdı ustası, boya ustası veya alçı sıva ekibi arayanlar için
+            keşiften teslimata kadar düzenli ilerleyen bir çalışma sistemi sunuyoruz.
+          </p>
+          <div class="progress-list">
+            {progress.map(([label, value]) => (
+              <div class="progress-item" style={`--value:${value}`}>
+                <div><span>{label}</span><strong>{value}</strong></div>
+                <i></i>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="expertise-media">
+          <img src="/images/expert-wallpaper.png" alt="Niğde duvar kağıdı ustası uygulama görseli" />
+          <article>
+            <h3>Daha Fazlasını Öğrenin</h3>
+            <p>İşinize uygun boya, duvar kağıdı veya alçı sıva çözümünü birlikte seçelim.</p>
+            <a href="/hizmetlerimiz/">Hizmetleri Gör</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projeler" class="projects section">
+      <div class="container project-grid">
+        {projects.map(([name, image], index) => (
+          <article class:list={['project-card', { highlight: index === 2 }]}>
+            <img src={image} alt={name} />
+            <div>
+              {index === 2 && <p>Son Proje</p>}
+              <h3>{name}</h3>
+              <a href={whatsapp}>{index === 2 ? 'Tüm Projeler' : 'Detay Al'}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="steps section">
+      <div class="container">
+        <p class="eyebrow centered">Çalışma Süreci</p>
+        <h2 class="section-title centered-title">Hizmetimizi 3 Adımda Alın</h2>
+        <p class="lead centered-text">
+          Niğde dekorasyon işlerinizde hızlı teklif, düzgün planlama ve temiz teslim süreci.
+        </p>
+        <div class="step-grid">
+          {steps.map(([number, name, text]) => (
+            <article>
+              <span>{number}</span>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Müşteri Yorumları</p>
+            <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+          </div>
+          <a class="quote-btn" href={whatsapp}>Tüm Ekibi Gör</a>
+        </div>
+        <div class="testimonial-grid">
+          {testimonials.map(([name, place, text]) => (
+            <article>
+              <div class="avatar">{name.charAt(0)}</div>
+              <p>{text}</p>
+              <strong>{name}</strong>
+              <span>{place}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>Niğde Dekorasyon İçin Hızlı Teklif Alın</h2>
+          <p>Fotoğraf gönderin, uygulama türünü yazın, size en uygun çözümü planlayalım.</p>
+        </div>
+        <form action={whatsapp}>
+          <input type="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz" />
+          <button type="submit">Gönder</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark"></span>
+          <strong>Niğde Dekorasyon</strong>
+        </a>
+        <p>Niğde alçı sıva, boya badana ve duvar kağıdı uygulamalarında yerel, temiz ve planlı hizmet.</p>
+        <div class="socials"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div>
+        <h3>Hızlı Linkler</h3>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="/hizmetlerimiz/">Hizmetler</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+      <div>
+        <h3>Faydalı Hizmetler</h3>
+        <a>Alçı sıva</a>
+        <a>Boya badana</a>
+        <a>Duvar kağıdı</a>
+        <a>İç dekorasyon</a>
+      </div>
+      <div>
+        <h3>Çalışma Saatleri</h3>
+        <p>Pzt - Cmt: 09:00 - 19:00</p>
+        <p>Pazar: Randevulu keşif</p>
+        <a class="footer-call" href={`tel:${phone}`}>{phone}</a>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 Niğde Dekorasyon. Tüm hakları saklıdır.</div>
+  </footer>
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: 'Niğde Dekorasyon',
+  description,
+  areaServed: ['Niğde', 'Niğde Merkez', 'Bor', 'Ulukışla', 'Çiftlik', 'Altunhisar', 'Çamardı'],
+  telephone: phone,
+  url: 'https://www.nigdemdekorasyon.com/',
+  image: 'https://www.nigdemdekorasyon.com/images/nigde-dekorasyon-hero.png',
+  serviceType: ['Alçı sıva', 'Boya badana', 'Duvar kağıdı uygulaması', 'İç dekorasyon'],
+})} />
+
+<style>
+  :global(body) {
+    background: #fff;
+  }
+
+  .topbar {
+    background: #f5f5f5;
+    color: #0b4b68;
+    font-size: 14px;
+  }
+
+  .topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(1010px, calc(100% - 32px));
+    min-height: 48px;
+    align-items: center;
+  }
+
+  .top-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .top-info i {
+    color: #073d59;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .top-social {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .site-header {
+    position: relative;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(1010px, calc(100% - 32px));
+    min-height: 92px;
+    gap: 26px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #073d59;
+    font-size: 31px;
+    font-weight: 900;
+  }
+
+  .brand-mark {
+    position: relative;
+    width: 54px;
+    height: 44px;
+  }
+
+  .brand-mark::before,
+  .brand-mark::after {
+    position: absolute;
+    content: "";
+    width: 39px;
+    height: 9px;
+    border-radius: 6px;
+    transform: rotate(-38deg);
+  }
+
+  .brand-mark::before {
+    top: 9px;
+    left: 4px;
+    background: #ef5855;
+  }
+
+  .brand-mark::after {
+    top: 23px;
+    left: 15px;
+    background: #0b6387;
+  }
+
+  nav {
+    display: flex;
+    gap: 35px;
+    color: #073d59;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .quote-btn,
+  .dark-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 31px;
+    border-radius: 5px;
+    background: #ef5855;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .dark-btn {
+    background: #073d59;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 650px;
+    overflow: hidden;
+    background: #173c4e;
+    color: #fff;
+  }
+
+  .hero > img,
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero > img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(7, 44, 63, 0.72) 0%, rgba(7, 44, 63, 0.52) 44%, rgba(7, 44, 63, 0.22) 100%),
+      linear-gradient(0deg, rgba(7, 44, 63, 0.16), rgba(7, 44, 63, 0.08));
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    width: min(1010px, calc(100% - 32px));
+    grid-template-columns: minmax(0, 570px) 1fr;
+    justify-content: space-between;
+    align-items: end;
+    min-height: 650px;
+    padding: 110px 0 0;
+  }
+
+  .hero-copy {
+    align-self: center;
+    padding-bottom: 0;
+  }
+
+  .kicker {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .hero h1 {
+    margin: 0;
+    max-width: 620px;
+    font-size: clamp(46px, 4.8vw, 66px);
+    line-height: 1.06;
+    letter-spacing: 0;
+  }
+
+  .hero-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    gap: 10px 34px;
+    max-width: 450px;
+    margin-top: 28px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .hero-list span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #ef5855;
+  }
+
+  .play-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 28px;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .play-link span {
+    display: grid;
+    width: 66px;
+    height: 66px;
+    place-items: center;
+    border: 8px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 20px;
+  }
+
+  .hero-card {
+    position: absolute;
+    right: calc((min(1010px, calc(100vw - 32px)) - 100vw) / 2);
+    bottom: -125px;
+    width: 515px;
+    min-height: 325px;
+    margin-bottom: 0;
+    padding: 50px 64px;
+    background: #073d59;
+    color: #fff;
+    box-shadow: 0 24px 60px rgba(7, 44, 63, 0.22);
+  }
+
+  .card-line {
+    display: block;
+    width: 54px;
+    height: 3px;
+    margin-bottom: 30px;
+    background: #ef5855;
+  }
+
+  .hero-card h2 {
+    margin: 0 0 22px;
+    font-size: 29px;
+    line-height: 1.1;
+  }
+
+  .hero-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.77);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .hero-card dl {
+    display: flex;
+    gap: 42px;
+    margin: 34px 0 0;
+    font-size: 15px;
+  }
+
+  .hero-card div {
+    display: flex;
+    gap: 7px;
+  }
+
+  .hero-card dt {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-card dd {
+    margin: 0;
+    font-weight: 900;
+  }
+
+  .about {
+    padding-top: 190px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    gap: 76px;
+    align-items: center;
+  }
+
+  .about-media {
+    position: relative;
+    min-height: 500px;
+  }
+
+  .about-media img {
+    position: absolute;
+    object-fit: cover;
+    box-shadow: 0 18px 34px rgba(7, 61, 89, 0.12);
+  }
+
+  .about-main {
+    top: 0;
+    left: 0;
+    width: 68%;
+    height: 390px;
+  }
+
+  .about-small {
+    right: 0;
+    bottom: 0;
+    width: 64%;
+    height: 320px;
+  }
+
+  .success-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 26px;
+    align-items: center;
+    margin-top: 28px;
+  }
+
+  .success-box {
+    display: grid;
+    min-height: 170px;
+    place-items: center;
+    padding: 22px;
+    background: #ef5855;
+    color: #fff;
+    text-align: center;
+  }
+
+  .success-box strong {
+    display: block;
+    font-size: 30px;
+  }
+
+  .success-box span {
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .success-row ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    color: #5e6e76;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .success-row li::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: #ef5855;
+  }
+
+  .signature-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .signature-row div {
+    display: grid;
+  }
+
+  .signature-row span {
+    color: #ef5855;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .features {
+    padding: 36px 0 84px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px;
+  }
+
+  .feature-grid article {
+    min-height: 122px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 7px;
+    border-radius: 6px;
+    background: #f4f5f6;
+    color: #073d59;
+    text-align: center;
+  }
+
+  .feature-icon {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #ef5855;
+    border-radius: 9px;
+    transform: rotate(45deg);
+  }
+
+  .feature-grid strong {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .feature-grid p {
+    margin: 0;
+    color: #6b7880;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .expertise {
+    background:
+      linear-gradient(90deg, #f6f7f7 0 50%, rgba(246, 247, 247, 0) 50%),
+      #fff;
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 58px;
+    align-items: stretch;
+  }
+
+  .progress-list {
+    display: grid;
+    gap: 18px;
+    margin-top: 30px;
+  }
+
+  .progress-item div {
+    display: flex;
+    justify-content: space-between;
+    color: #073d59;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .progress-item i {
+    display: block;
+    height: 7px;
+    margin-top: 8px;
+    background:
+      linear-gradient(90deg, #ef5855 var(--value), transparent var(--value)),
+      #d7e1e5;
+  }
+
+  .expertise-media {
+    position: relative;
+    min-height: 470px;
+  }
+
+  .expertise-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .expertise-media article {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    width: 300px;
+    padding: 30px;
+    background: #073d59;
+    color: #fff;
+  }
+
+  .expertise-media h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+  }
+
+  .expertise-media p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+  }
+
+  .expertise-media a,
+  .project-card a,
+  .news a {
+    color: #ef5855;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .projects {
+    padding-top: 70px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 230px;
+    gap: 14px;
+  }
+
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .project-card:nth-child(1),
+  .project-card:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  .project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92);
+    transition: transform 240ms ease;
+  }
+
+  .project-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .project-card::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(0deg, rgba(7, 44, 63, 0.8), rgba(7, 44, 63, 0.1));
+  }
+
+  .project-card div {
+    position: absolute;
+    z-index: 1;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+  }
+
+  .project-card h3 {
+    margin: 0 0 10px;
+    font-size: 21px;
+  }
+
+  .project-card.highlight {
+    background: #ef5855;
+  }
+
+  .project-card.highlight img {
+    display: none;
+  }
+
+  .project-card.highlight::after {
+    content: none;
+  }
+
+  .project-card.highlight div {
+    inset: 0;
+    display: grid;
+    align-content: center;
+    padding: 30px;
+  }
+
+  .project-card.highlight p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .project-card.highlight a {
+    color: #fff;
+  }
+
+  .steps {
+    background: #f7f7f7;
+  }
+
+  .centered,
+  .centered-title,
+  .centered-text {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .centered-title {
+    max-width: 620px;
+  }
+
+  .centered-text {
+    max-width: 520px;
+  }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 56px;
+  }
+
+  .step-grid article {
+    position: relative;
+    min-height: 185px;
+    padding: 46px 30px 28px;
+    border-radius: 6px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(7, 61, 89, 0.07);
+  }
+
+  .step-grid article > span {
+    position: absolute;
+    top: -24px;
+    left: 24px;
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 4px;
+    background: #ef5855;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .step-grid h3 {
+    margin: 0 0 12px;
+    color: #073d59;
+  }
+
+  .step-grid p {
+    margin: 0;
+    color: #66757d;
+    font-size: 14px;
+  }
+
+  .testimonials {
+    position: relative;
+    background: #7e8f96;
+    color: #fff;
+  }
+
+  .testimonials::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 115px;
+    content: "";
+    background: #fff;
+  }
+
+  .section-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .testimonial-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 34px;
+  }
+
+  .testimonial-grid article {
+    padding: 34px;
+    border-radius: 6px;
+    background: #fff;
+    color: #607078;
+    box-shadow: 0 18px 38px rgba(7, 61, 89, 0.12);
+  }
+
+  .avatar {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8eef0;
+    color: #073d59;
+    font-weight: 900;
+  }
+
+  .testimonial-grid p {
+    min-height: 82px;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .testimonial-grid strong {
+    display: block;
+    margin-top: 20px;
+    color: #ef5855;
+  }
+
+  .testimonial-grid span {
+    color: #073d59;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .news article {
+    background: #fff;
+    box-shadow: 0 16px 36px rgba(7, 61, 89, 0.08);
+  }
+
+  .news img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+  }
+
+  .news article > span {
+    display: inline-flex;
+    margin: -19px 24px 0;
+    padding: 8px 15px;
+    border-radius: 2px;
+    background: #ef5855;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .news h3,
+  .news p,
+  .news a {
+    margin-inline: 24px;
+  }
+
+  .news h3 {
+    min-height: 62px;
+    color: #073d59;
+    font-size: 19px;
+  }
+
+  .news p {
+    color: #66757d;
+    font-size: 14px;
+  }
+
+  .news a {
+    display: inline-flex;
+    margin-bottom: 26px;
+  }
+
+  .newsletter {
+    padding: 0 0 76px;
+  }
+
+  .newsletter-inner {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 34px;
+    align-items: center;
+    padding: 34px 42px;
+    border-radius: 6px;
+    background: #073d59;
+    color: #fff;
+  }
+
+  .newsletter h2 {
+    margin: 0 0 7px;
+    font-size: 28px;
+  }
+
+  .newsletter p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+  }
+
+  .newsletter form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .newsletter input {
+    min-width: 0;
+    min-height: 47px;
+    border: 0;
+    border-radius: 3px;
+    padding: 0 16px;
+  }
+
+  .newsletter button {
+    min-height: 47px;
+    border: 0;
+    border-radius: 3px;
+    padding: 0 24px;
+    background: #ef5855;
+    color: #fff;
+    font-weight: 900;
+  }
+
+  .footer {
+    padding: 22px 0 0;
+    background: #f7f7f7;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr 0.9fr;
+    gap: 42px;
+    padding-bottom: 44px;
+  }
+
+  .footer p,
+  .footer a {
+    display: block;
+    color: #66757d;
+    font-size: 14px;
+  }
+
+  .footer h3 {
+    margin: 0 0 18px;
+    color: #073d59;
+    font-size: 17px;
+  }
+
+  .footer-brand {
+    margin-bottom: 16px;
+  }
+
+  .socials {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .socials span {
+    width: 30px;
+    height: 30px;
+    background: #073d59;
+  }
+
+  .footer-call {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #ef5855;
+    color: #fff !important;
+    font-weight: 900;
+  }
+
+  .copyright {
+    padding: 22px 0;
+    border-top: 1px solid #dde3e6;
+    color: #7b8990;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .topbar {
+      display: none;
+    }
+
+    nav {
+      display: none;
+    }
+
+    .hero-inner,
+    .about-grid,
+    .expertise-grid,
+    .newsletter-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-inner {
+      align-items: center;
+      padding-top: 56px;
+    }
+
+    .hero-card {
+      position: static;
+      width: min(100%, 420px);
+      min-height: auto;
+      margin: 0 0 44px;
+      padding: 34px;
+    }
+
+    .about {
+      padding-top: 80px;
+    }
+
+    .feature-grid,
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-grid,
+    .news-grid,
+    .step-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav {
+      min-height: 66px;
+    }
+
+    .brand {
+      font-size: 17px;
+    }
+
+    .quote-btn {
+      min-height: 38px;
+      padding-inline: 14px;
+    }
+
+    .hero,
+    .hero-inner {
+      min-height: 780px;
+    }
+
+    .hero-list,
+    .success-row,
+    .newsletter form {
+      grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+      font-size: 39px;
+    }
+
+    .hero-copy {
+      padding-bottom: 22px;
+    }
+
+    .hero-list {
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .play-link {
+      font-size: 14px;
+    }
+
+    .play-link span {
+      width: 54px;
+      height: 54px;
+      border-width: 6px;
+      font-size: 16px;
+    }
+
+    .about-media {
+      min-height: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .about-media img,
+    .about-main,
+    .about-small {
+      position: static;
+      width: 100%;
+      height: 280px;
+    }
+
+    .feature-grid,
+    .project-grid,
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card,
+    .project-card:nth-child(1),
+    .project-card:nth-child(4) {
+      grid-column: auto;
+    }
+
+    .section-head,
+    .signature-row {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .newsletter-inner {
+      padding: 28px 22px;
+    }
+  }
+</style>
