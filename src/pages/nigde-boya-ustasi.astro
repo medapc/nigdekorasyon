@@ -6,8 +6,12 @@ const title = 'Niğde Boya Ustası | Profesyonel Ev, Villa, Ofis Boyama';
 const description =
   'Niğde boya ustası ile ev, daire, villa ve ofis boyama hizmetlerinde uzman ekip, ücretsiz keşif ve garantili işçilik. Hemen teklif alın.';
 const canonical = 'https://www.nigdemdekorasyon.com/nigde-boya-ustasi/';
-const phone = '+905555555555';
-const whatsapp = 'https://wa.me/' + phone.replace('+', '');
+const contacts = [
+  { name: 'Kadir Öztürk', phone: '+90 534 920 84 57', tel: '+905349208457' },
+  { name: 'Fevzi Öztürk', phone: '+90 546 472 58 66', tel: '+905464725866' },
+];
+const phone = contacts[0].tel;
+const whatsapp = 'https://wa.me/' + contacts[0].tel.replace('+', '');
 
 const images = {
   hero: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-profesyonel-boya.jpg',
@@ -189,6 +193,14 @@ const faq = faqMatches.slice(0, 25).map((match) => ({
             <a class="button primary" href={whatsapp}>Ücretsiz Keşif Al</a>
             <a class="button secondary" href={'tel:' + phone}>Hemen Ara</a>
           </div>
+          <div class="contact-strip" aria-label="Telefon numaraları">
+            {contacts.map((contact) => (
+              <a href={'tel:' + contact.tel}>
+                <span>{contact.name}</span>
+                {contact.phone}
+              </a>
+            ))}
+          </div>
         </div>
         <figure class="hero-image">
           <img src={images.hero} width="1200" height="800" alt="Niğde boya ustası profesyonel boya badana hizmeti" />
@@ -217,6 +229,9 @@ const faq = faqMatches.slice(0, 25).map((match) => ({
             <div>
               <a class="button primary" href={whatsapp}>WhatsApp'tan Yaz</a>
               <a class="button secondary" href={'tel:' + phone}>Telefonla Ara</a>
+            </div>
+            <div class="cta-phones">
+              {contacts.map((contact) => <a href={'tel:' + contact.tel}>{contact.name}: {contact.phone}</a>)}
             </div>
           </section>
         </div>
@@ -367,6 +382,32 @@ const faq = faqMatches.slice(0, 25).map((match) => ({
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
+  }
+
+  .contact-strip,
+  .cta-phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .contact-strip a,
+  .cta-phones a {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 14px;
+    border-radius: 5px;
+    background: #fff;
+    color: #073d59;
+    font-weight: 900;
+    box-shadow: 0 10px 24px rgba(7, 61, 89, 0.07);
+  }
+
+  .contact-strip span {
+    color: #65757d;
+    font-size: 0.78rem;
   }
 
   .hero-image,
@@ -557,6 +598,13 @@ const faq = faqMatches.slice(0, 25).map((match) => ({
     border-color: rgba(255, 255, 255, 0.48);
     color: #fff;
     background: transparent;
+  }
+
+  .cta-phones a {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    box-shadow: none;
   }
 
   @media (max-width: 900px) {

@@ -5,8 +5,12 @@ const title = 'Niğde Dekorasyon | Alçı Sıva, Boya ve Duvar Kağıdı Ustası
 const description =
   'Niğde dekorasyon, alçı sıva, boya badana ve duvar kağıdı uygulaması için yerel usta ekibi. Temiz işçilik, hızlı keşif ve modern iç mekan çözümleri.';
 
-const phone = '+905555555555';
-const whatsapp = `https://wa.me/${phone.replace('+', '')}`;
+const contacts = [
+  { name: 'Kadir Öztürk', phone: '+90 534 920 84 57', tel: '+905349208457' },
+  { name: 'Fevzi Öztürk', phone: '+90 546 472 58 66', tel: '+905464725866' },
+];
+const phone = contacts[0].tel;
+const whatsapp = `https://wa.me/${contacts[0].tel.replace('+', '')}`;
 
 const heroServices = ['Alçı Sıva', 'Boya Badana', 'Duvar Kağıdı', 'İç Dekorasyon', 'Tavan Boya', 'Yüzey Tamiratı'];
 
@@ -51,6 +55,9 @@ const testimonials = [
     <div class="container topbar-inner">
       <span class="top-info"><i>●</i> Niğde Merkez ve çevre ilçeler</span>
       <span class="top-info"><i>✉</i> info@nigdedekorasyon.com</span>
+      <span class="top-info phones">
+        {contacts.map((contact) => <a href={`tel:${contact.tel}`}>{contact.name}: {contact.phone}</a>)}
+      </span>
       <span class="top-social">Facebook&nbsp;&nbsp;&nbsp; Twitter&nbsp;&nbsp;&nbsp; Linkedin&nbsp;&nbsp;&nbsp; Instagram</span>
     </div>
   </header>
@@ -278,7 +285,14 @@ const testimonials = [
         <h3>Çalışma Saatleri</h3>
         <p>Pzt - Cmt: 09:00 - 19:00</p>
         <p>Pazar: Randevulu keşif</p>
-        <a class="footer-call" href={`tel:${phone}`}>{phone}</a>
+        <div class="footer-phones">
+          {contacts.map((contact) => (
+            <a class="footer-call" href={`tel:${contact.tel}`}>
+              <span>{contact.name}</span>
+              {contact.phone}
+            </a>
+          ))}
+        </div>
       </div>
     </div>
     <div class="container copyright">© 2026 Niğde Dekorasyon. Tüm hakları saklıdır.</div>
@@ -322,6 +336,11 @@ const testimonials = [
     align-items: center;
     gap: 12px;
     white-space: nowrap;
+  }
+
+  .top-info.phones {
+    gap: 16px;
+    font-weight: 700;
   }
 
   .top-info i {
@@ -1125,12 +1144,24 @@ const testimonials = [
 
   .footer-call {
     display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
     width: fit-content;
     margin-top: 14px;
     padding: 12px 16px;
     background: #ef5855;
     color: #fff !important;
     font-weight: 900;
+  }
+
+  .footer-call span {
+    font-size: 0.78rem;
+    opacity: 0.86;
+  }
+
+  .footer-phones {
+    display: grid;
+    gap: 8px;
   }
 
   .copyright {

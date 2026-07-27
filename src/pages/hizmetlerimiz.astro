@@ -5,14 +5,19 @@ const title = 'Hizmetlerimiz | Niğde Dekorasyon, Boya, Alçı Sıva ve Duvar Ka
 const description =
   'Niğde dekorasyon hizmetlerimiz: boya badana, alçı sıva, duvar kağıdı, yüzey hazırlığı, tavan boya, dekoratif duvar ve yerel hizmet alanları.';
 const canonical = 'https://www.nigdemdekorasyon.com/hizmetlerimiz/';
-const phone = '+905555555555';
-const whatsapp = `https://wa.me/${phone.replace('+', '')}`;
+const contacts = [
+  { name: 'Kadir Öztürk', phone: '+90 534 920 84 57', tel: '+905349208457' },
+  { name: 'Fevzi Öztürk', phone: '+90 546 472 58 66', tel: '+905464725866' },
+];
+const phone = contacts[0].tel;
+const whatsapp = `https://wa.me/${contacts[0].tel.replace('+', '')}`;
 
 const services = [
   {
     name: 'Boya Badana',
     text: 'Ev, ofis ve iş yerleri için iç cephe boya, renk yenileme ve temiz teslim boya badana uygulaması.',
     tags: ['İç cephe boya', 'Silikonlu boya', 'Silinebilir boya'],
+    href: '/nigde-boya-ustasi/',
   },
   {
     name: 'Alçı Sıva',
@@ -100,6 +105,14 @@ const localGuides = [
           <a class="button primary" href={whatsapp}>WhatsApp'tan Teklif Al</a>
           <a class="button secondary" href={`tel:${phone}`}>Telefonla Ara</a>
         </div>
+        <div class="contact-strip" aria-label="Telefon numaraları">
+          {contacts.map((contact) => (
+            <a href={`tel:${contact.tel}`}>
+              <span>{contact.name}</span>
+              {contact.phone}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -121,7 +134,10 @@ const localGuides = [
                   {service.tags.map((tag) => <span>{tag}</span>)}
                 </div>
               </div>
-              <a href={whatsapp}>Teklif Al</a>
+              <div class="service-actions">
+                {service.href && <a class="detail-link" href={service.href}>Detayları İncele</a>}
+                <a class="quote-link" href={whatsapp}>Teklif Al</a>
+              </div>
             </article>
           ))}
         </div>
@@ -158,6 +174,9 @@ const localGuides = [
           <p class="eyebrow">Keşif ve teklif</p>
           <h2>Hangi hizmete ihtiyacınız olduğunu birlikte netleştirelim</h2>
           <p>Duvarın fotoğrafını ve konumu gönderin; boya, alçı sıva veya duvar kağıdı için doğru iş planını çıkaralım.</p>
+          <div class="cta-phones">
+            {contacts.map((contact) => <a href={`tel:${contact.tel}`}>{contact.name}: {contact.phone}</a>)}
+          </div>
         </div>
         <a class="button primary" href={whatsapp}>Hemen Yaz</a>
       </div>
@@ -247,6 +266,33 @@ const localGuides = [
     margin-top: 28px;
   }
 
+  .contact-strip,
+  .cta-phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .contact-strip a,
+  .cta-phones a {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 14px;
+    border-radius: 5px;
+    background: #fff;
+    color: #073d59;
+    font-weight: 900;
+    box-shadow: 0 10px 24px rgba(7, 61, 89, 0.07);
+  }
+
+  .contact-strip span,
+  .cta-phones span {
+    color: #65757d;
+    font-size: 0.78rem;
+  }
+
   .section-intro {
     max-width: 760px;
     margin-bottom: 34px;
@@ -317,7 +363,14 @@ const localGuides = [
     font-weight: 800;
   }
 
-  .service-list article > a {
+  .service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .service-actions a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -328,6 +381,10 @@ const localGuides = [
     color: #fff;
     font-size: 0.9rem;
     font-weight: 900;
+  }
+
+  .service-actions .detail-link {
+    background: #ef5855;
   }
 
   .areas {
@@ -405,6 +462,13 @@ const localGuides = [
     opacity: 0.78;
   }
 
+  .cta-phones a {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    box-shadow: none;
+  }
+
   .cta .button.primary {
     background: #ef5855;
   }
@@ -424,7 +488,11 @@ const localGuides = [
       align-items: start;
     }
 
-    .service-list article > a {
+    .service-actions {
+      justify-content: flex-start;
+    }
+
+    .service-actions a {
       width: fit-content;
     }
   }
@@ -443,7 +511,8 @@ const localGuides = [
       flex-direction: column;
     }
 
-    .service-list article > a {
+    .service-actions,
+    .service-actions a {
       width: 100%;
     }
 
