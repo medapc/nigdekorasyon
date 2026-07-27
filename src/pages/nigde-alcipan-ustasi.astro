@@ -1,0 +1,653 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import articleMarkdown from '../data/nigde-alcipan-ustasi.md?raw';
+
+const title = 'Niğde Alçıpan Ustası | Profesyonel Alçıpan Hizmeti';
+const description =
+  'Niğde ve ilçelerinde asma tavan, bölme duvar, dekoratif alçıpan ve saten alçı hizmeti. Ücretsiz keşif, garantili işçilik için hemen iletişime geçin.';
+const canonical = 'https://www.nigdemdekorasyon.com/nigde-alcipan-ustasi/';
+const contacts = [
+  { name: 'Kadir Öztürk', phone: '+90 534 920 84 57', tel: '+905349208457' },
+  { name: 'Fevzi Öztürk', phone: '+90 546 472 58 66', tel: '+905464725866' },
+];
+const phone = contacts[0].tel;
+const whatsapp = 'https://wa.me/' + contacts[0].tel.replace('+', '');
+
+const images = {
+  hero: '/images/blog/nigde-alcipan-ustasi/nigde-alcipan-ustasi-asma-tavan.jpg',
+  content: '/images/blog/nigde-alcipan-ustasi/nigde-alcipan-ustasi-bolme-duvar.jpg',
+};
+
+const tableOfContents = [
+  ['profesyonel-alcipan-hizmetleri', 'Profesyonel alçıpan hizmetleri'],
+  ['alcipan-nedir', 'Alçıpan nedir?'],
+  ['alcipanin-avantajlari', 'Avantajlar'],
+  ['alcipan-tavan-uygulamalari', 'Tavan uygulamaları'],
+  ['asma-tavan-sistemleri', 'Asma tavan'],
+  ['bolme-duvar-sistemleri', 'Bölme duvar'],
+  ['nigde-alcipan-fiyatlari', 'Alçıpan fiyatları'],
+  ['sikca-sorulan-sorular', 'Sorular'],
+];
+
+const slugify = (value) =>
+  value
+    .toLocaleLowerCase('tr')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ı/g, 'i')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const escapeHtml = (value) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const inlineMarkdown = (value) =>
+  escapeHtml(value)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(new RegExp(String.fromCharCode(96) + '(.+?)' + String.fromCharCode(96), 'g'), '<code>$1</code>');
+
+const renderTable = (rows) => {
+  const cells = rows.map((row) => row.split('|').slice(1, -1).map((cell) => inlineMarkdown(cell.trim())));
+  const [head, , ...body] = cells;
+  return '<div class="table-scroll"><table><thead><tr>' +
+    head.map((cell) => '<th>' + cell + '</th>').join('') +
+    '</tr></thead><tbody>' +
+    body.map((row) => '<tr>' + row.map((cell) => '<td>' + cell + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+};
+
+const contentMarkdown = articleMarkdown
+  .split(/\n---\n\n# SEO Çıktıları/i)[0]
+  .replace(/^#\s+Niğde Alçıpan Ustası\s*/i, '')
+  .trim();
+
+const blocks = [];
+const lines = contentMarkdown.split('\n');
+let paragraph = [];
+let list = [];
+let orderedList = [];
+let table = [];
+
+const flushParagraph = () => {
+  if (paragraph.length) {
+    blocks.push('<p>' + inlineMarkdown(paragraph.join(' ')) + '</p>');
+    paragraph = [];
+  }
+};
+const flushList = () => {
+  if (list.length) {
+    blocks.push('<ul class="article-list">' + list.map((item) => '<li>' + inlineMarkdown(item) + '</li>').join('') + '</ul>');
+    list = [];
+  }
+  if (orderedList.length) {
+    blocks.push('<ol class="article-list numbered">' + orderedList.map((item) => '<li>' + inlineMarkdown(item) + '</li>').join('') + '</ol>');
+    orderedList = [];
+  }
+};
+const flushTable = () => {
+  if (table.length) {
+    blocks.push(renderTable(table));
+    table = [];
+  }
+};
+
+for (const line of lines) {
+  const trimmed = line.trim();
+  if (!trimmed) {
+    flushParagraph();
+    flushList();
+    flushTable();
+    continue;
+  }
+  if (trimmed.startsWith('|')) {
+    flushParagraph();
+    flushList();
+    table.push(trimmed);
+    continue;
+  }
+  if (table.length) flushTable();
+
+  const heading = trimmed.match(/^(#{2,3})\s+(.+)$/);
+  if (heading) {
+    flushParagraph();
+    flushList();
+    const level = heading[1].length;
+    const text = heading[2].trim();
+    const id = slugify(text);
+    blocks.push('<h' + level + ' id="' + id + '">' + inlineMarkdown(text) + '</h' + level + '>');
+    continue;
+  }
+
+  const bullet = trimmed.match(/^-\s+(.+)$/);
+  if (bullet) {
+    flushParagraph();
+    orderedList = [];
+    list.push(bullet[1]);
+    continue;
+  }
+
+  const numbered = trimmed.match(/^\d+\.\s+(.+)$/);
+  if (numbered) {
+    flushParagraph();
+    list = [];
+    orderedList.push(numbered[1]);
+    continue;
+  }
+
+  flushList();
+  paragraph.push(trimmed);
+}
+flushParagraph();
+flushList();
+flushTable();
+
+const insertIndex = Math.max(10, Math.floor(blocks.length * 0.42));
+blocks.splice(
+  insertIndex,
+  0,
+  '<figure class="wide-image"><img src="' + images.content + '" width="1200" height="800" alt="Niğde alçıpan ustası bölme duvar ve asma tavan uygulaması" loading="lazy" /><figcaption>Alçıpan uygulamalarında profil aralığı, levha seçimi ve derz işlemi uzun ömürlü sonucu belirler.</figcaption></figure>',
+);
+
+const articleHtml = blocks.join('\n');
+
+const faqMatches = [...articleMarkdown.matchAll(/\*\*(\d+)\.\s*(.+?)\*\*\n([^*#-][\s\S]*?)(?=\n\*\*\d+\.|\n---|$)/g)];
+const faq = faqMatches.slice(0, 25).map((match) => ({
+  question: match[2].trim(),
+  answer: match[3].trim().replace(/\s+/g, ' '),
+}));
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} ogImage={images.hero}>
+  <header class="article-top">
+    <div class="container top-inner">
+      <a class="brand" href="/">
+        <img src="/logos/nigde-dekorasyon-logo-renkli.svg" alt="Niğde Dekorasyon" />
+      </a>
+      <nav aria-label="Blog sayfası menüsü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/hizmetlerimiz/">Hizmetler</a>
+        <a href="/#projeler">Projeler</a>
+        <a href={whatsapp}>Teklif Al</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="blog-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Niğde alçıpan ustası</p>
+          <h1>Niğde Alçıpan Ustası</h1>
+          <p>
+            Niğde'de asma tavan, bölme duvar, dekoratif alçıpan ve saten alçı işleri için
+            ölçülü, temiz ve uzun ömürlü uygulama hizmeti.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href={whatsapp}>Ücretsiz Keşif Al</a>
+            <a class="button secondary" href={'tel:' + phone}>Hemen Ara</a>
+          </div>
+          <div class="contact-strip" aria-label="Telefon numaraları">
+            {contacts.map((contact) => (
+              <a href={'tel:' + contact.tel}>
+                <span>{contact.name}</span>
+                {contact.phone}
+              </a>
+            ))}
+          </div>
+        </div>
+        <figure class="hero-image">
+          <img src={images.hero} width="1200" height="800" alt="Niğde alçıpan ustası asma tavan ve dekoratif alçıpan hizmeti" />
+        </figure>
+      </div>
+    </article>
+
+    <section class="article-wrap">
+      <div class="container article-layout">
+        <aside class="toc" aria-label="İçindekiler">
+          <strong>İçindekiler</strong>
+          {tableOfContents.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+        </aside>
+
+        <div class="content">
+          <div class="intro-card">
+            <span>Odak anahtar kelime</span>
+            <strong>Niğde alçıpan ustası</strong>
+          </div>
+          <Fragment set:html={articleHtml} />
+          <section class="cta-box">
+            <h2>Niğde alçıpan işleri için ücretsiz keşif alın</h2>
+            <p>
+              Niğde alçıpan ustası, asma tavan, bölme duvar, dekoratif tavan veya saten alçı uygulaması için konum ve birkaç fotoğrafla hızlı ön değerlendirme yapabiliriz.
+            </p>
+            <div>
+              <a class="button primary" href={whatsapp}>WhatsApp'tan Yaz</a>
+              <a class="button secondary" href={'tel:' + phone}>Telefonla Ara</a>
+            </div>
+            <div class="cta-phones">
+              {contacts.map((contact) => <a href={'tel:' + contact.tel}>{contact.name}: {contact.phone}</a>)}
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image: 'https://www.nigdemdekorasyon.com' + images.hero,
+  author: {
+    '@type': 'Organization',
+    name: 'Niğde Dekorasyon',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Niğde Dekorasyon',
+  },
+  datePublished: '2026-07-27',
+  dateModified: '2026-07-27',
+  mainEntityOfPage: canonical,
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Niğde Alçıpan Ustası',
+  image: 'https://www.nigdemdekorasyon.com' + images.hero,
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Niğde',
+    addressRegion: 'Niğde',
+    addressCountry: 'TR',
+  },
+  areaServed: ['Niğde Merkez', 'Bor', 'Altunhisar', 'Çamardı', 'Çiftlik', 'Ulukışla'],
+  telephone: phone,
+  priceRange: '$$',
+  url: canonical,
+})} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Ana Sayfa',
+      item: 'https://www.nigdemdekorasyon.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Hizmetler',
+      item: 'https://www.nigdemdekorasyon.com/hizmetlerimiz/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Niğde Alçıpan Ustası',
+      item: canonical,
+    },
+  ],
+})} />
+
+{faq.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  })} />
+)}
+
+<style>
+  .article-top {
+    background: #fff;
+    border-bottom: 1px solid #eef2f3;
+  }
+
+  .top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 86px;
+    gap: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    width: 126px;
+    height: 80px;
+  }
+
+  .brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  nav {
+    display: flex;
+    gap: 26px;
+    color: #073d59;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .blog-hero {
+    padding: 74px 0 64px;
+    background: #f6f8f8;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 54px;
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    margin: 0;
+    color: #073d59;
+    font-size: clamp(2.9rem, 5vw, 5.4rem);
+    line-height: 1.02;
+  }
+
+  .hero-copy p:not(.eyebrow) {
+    color: #5f7078;
+    font-size: 1.12rem;
+  }
+
+  .hero-actions,
+  .cta-box div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .contact-strip,
+  .cta-phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .contact-strip a,
+  .cta-phones a {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 14px;
+    border-radius: 5px;
+    background: #fff;
+    color: #073d59;
+    font-weight: 900;
+    box-shadow: 0 10px 24px rgba(7, 61, 89, 0.07);
+  }
+
+  .contact-strip span {
+    color: #65757d;
+    font-size: 0.78rem;
+  }
+
+  .hero-image,
+  .wide-image {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 24px 56px rgba(7, 61, 89, 0.16);
+  }
+
+  .hero-image img,
+  .wide-image img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .article-wrap {
+    padding: 70px 0 90px;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 780px);
+    gap: 58px;
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: 22px;
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid #e4ebee;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 16px 36px rgba(7, 61, 89, 0.07);
+  }
+
+  .toc strong {
+    color: #073d59;
+    font-size: 1.02rem;
+  }
+
+  .toc a {
+    color: #5f7078;
+    font-size: 0.93rem;
+    font-weight: 700;
+  }
+
+  .content {
+    color: #42525a;
+    font-size: 1.04rem;
+  }
+
+  .content h2,
+  .content h3 {
+    color: #073d59;
+    line-height: 1.18;
+    scroll-margin-top: 28px;
+  }
+
+  .content h2 {
+    margin: 44px 0 14px;
+    font-size: clamp(1.7rem, 3vw, 2.45rem);
+  }
+
+  .content h3 {
+    margin: 30px 0 12px;
+    font-size: 1.45rem;
+  }
+
+  .content p {
+    margin: 0 0 18px;
+  }
+
+  .content strong {
+    color: #073d59;
+  }
+
+  .intro-card,
+  .cta-box {
+    padding: 28px;
+    border-radius: 6px;
+    background: #073d59;
+    color: #fff;
+  }
+
+  .intro-card {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 34px;
+    background: #f45d5d;
+  }
+
+  .intro-card span {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .intro-card strong {
+    color: #fff;
+    font-size: 1.45rem;
+  }
+
+  .article-list {
+    margin: 16px 0 26px;
+    padding-left: 20px;
+  }
+
+  .article-list li {
+    margin-bottom: 10px;
+  }
+
+  .wide-image {
+    margin: 38px 0;
+    background: #fff;
+  }
+
+  .wide-image figcaption {
+    padding: 13px 16px 15px;
+    color: #6a777d;
+    font-size: 0.92rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    margin: 26px 0 34px;
+    border: 1px solid #e1e8eb;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e8eef0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: #073d59;
+    background: #f6f8f8;
+    font-size: 0.92rem;
+  }
+
+  .cta-box {
+    margin-top: 44px;
+  }
+
+  .cta-box h2,
+  .cta-box p {
+    color: #fff;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    font-weight: 900;
+  }
+
+  .button.primary {
+    background: #f45d5d;
+    color: #fff;
+  }
+
+  .button.secondary {
+    border: 1px solid rgba(7, 61, 89, 0.22);
+    color: #073d59;
+    background: #fff;
+  }
+
+  .cta-box .button.secondary {
+    border-color: rgba(255, 255, 255, 0.48);
+    color: #fff;
+    background: transparent;
+  }
+
+  .cta-phones a {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  @media (max-width: 900px) {
+    .top-inner,
+    nav {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      width: 94px;
+      height: 64px;
+    }
+
+    .hero-grid,
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .toc {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    nav {
+      gap: 14px;
+      font-size: 0.82rem;
+    }
+
+    .blog-hero {
+      padding: 48px 0;
+    }
+
+    .article-wrap {
+      padding: 42px 0 64px;
+    }
+
+    .hero-copy h1 {
+      font-size: 2.75rem;
+    }
+  }
+</style>
+
