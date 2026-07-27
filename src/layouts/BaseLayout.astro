@@ -12,6 +12,8 @@ const {
   canonical = 'https://www.nigdemdekorasyon.com/',
   ogImage = '/images/nigde-dekorasyon-hero.png',
 } = Astro.props;
+
+const whatsappUrl = 'https://wa.me/905349208457';
 ---
 
 <!doctype html>
@@ -34,6 +36,17 @@ const {
   </head>
   <body id="top">
     <slot />
+    <a class="floating-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile iletişime geç">
+      <span class="wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <path d="M16.03 4.2c-6.5 0-11.78 5.2-11.78 11.63 0 2.1.57 4.16 1.65 5.95L4.15 28l6.42-1.68a11.94 11.94 0 0 0 5.46 1.33c6.5 0 11.79-5.2 11.79-11.62S22.53 4.2 16.03 4.2Zm0 21.42c-1.74 0-3.43-.45-4.92-1.31l-.36-.21-3.8.99 1.02-3.66-.24-.38a9.5 9.5 0 0 1-1.47-5.22c0-5.3 4.38-9.6 9.77-9.6 5.38 0 9.76 4.3 9.76 9.6s-4.38 9.79-9.76 9.79Zm5.35-7.2c-.29-.14-1.72-.84-1.99-.93-.27-.1-.46-.14-.65.14-.2.28-.75.92-.92 1.1-.17.2-.34.22-.63.08-.3-.15-1.24-.45-2.36-1.43a8.7 8.7 0 0 1-1.63-2c-.17-.28-.02-.43.13-.57.13-.13.29-.34.44-.5.15-.17.2-.28.29-.47.1-.2.05-.36-.02-.5-.08-.15-.66-1.57-.9-2.15-.24-.56-.48-.48-.66-.49h-.56c-.2 0-.51.07-.78.36-.27.28-1.02.98-1.02 2.39 0 1.4 1.04 2.76 1.19 2.95.15.19 2.04 3.08 4.94 4.31.69.3 1.23.47 1.65.6.69.22 1.32.19 1.82.12.56-.08 1.72-.7 1.96-1.36.24-.67.24-1.25.17-1.36-.07-.12-.27-.19-.56-.33Z" />
+        </svg>
+      </span>
+      <span class="wa-text">
+        <strong>WhatsApp</strong>
+        <small>Hızlı teklif al</small>
+      </span>
+    </a>
     <a class="back-to-top" href="#top" aria-label="Sayfanın başına dön">↑</a>
   </body>
 </html>
@@ -175,6 +188,63 @@ const {
       box-shadow 180ms ease;
   }
 
+  .floating-whatsapp {
+    position: fixed;
+    right: 22px;
+    bottom: 86px;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 10px 18px 10px 12px;
+    border-radius: 999px;
+    background: #1fb457;
+    color: #fff;
+    box-shadow: 0 18px 42px rgba(13, 120, 58, 0.34);
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+  }
+
+  .floating-whatsapp:hover {
+    transform: translateY(-2px);
+    background: #159f49;
+    box-shadow: 0 22px 46px rgba(13, 120, 58, 0.42);
+  }
+
+  .wa-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .wa-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+  }
+
+  .wa-text {
+    display: grid;
+    gap: 0;
+    line-height: 1.08;
+  }
+
+  .wa-text strong {
+    font-size: 0.95rem;
+  }
+
+  .wa-text small {
+    opacity: 0.82;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
   .back-to-top:hover {
     transform: translateY(-2px);
     background: #073d59;
@@ -199,6 +269,28 @@ const {
       bottom: 14px;
       width: 44px;
       height: 44px;
+    }
+
+    .floating-whatsapp {
+      right: 14px;
+      bottom: 72px;
+      min-height: 52px;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    .wa-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .wa-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
   }
 </style>
