@@ -1,37 +1,163 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import articleMarkdown from '../data/nigde-boya-ustasi.md?raw';
 
-const title = 'Niğde Boya Ustası | Boya Badana, Alçı Sıva ve Dekorasyon Rehberi';
+const title = 'Niğde Boya Ustası | Profesyonel Ev, Villa, Ofis Boyama';
 const description =
-  'Niğde boya ustası seçerken dikkat edilmesi gerekenler: iklime uygun boya türleri, fiyat kriterleri, uygulama aşamaları, sık yapılan hatalar ve ücretsiz keşif önerileri.';
+  'Niğde boya ustası ile ev, daire, villa ve ofis boyama hizmetlerinde uzman ekip, ücretsiz keşif ve garantili işçilik. Hemen teklif alın.';
 const canonical = 'https://www.nigdemdekorasyon.com/nigde-boya-ustasi/';
 const phone = '+905555555555';
-const whatsapp = `https://wa.me/${phone.replace('+', '')}`;
+const whatsapp = 'https://wa.me/' + phone.replace('+', '');
 
 const images = {
-  hero: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-ic-cephe.jpg',
-  prep: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-yuzey-hazirlik.jpg',
-  paint: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-boya-uygulama.jpg',
-  finish: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-son-kat.jpg',
+  hero: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-profesyonel-boya.jpg',
+  content: '/images/blog/nigde-boya-ustasi/nigde-boya-ustasi-ic-cephe-uygulama.jpg',
 };
 
-const faq = [
-  {
-    question: 'Niğde boya ustası seçerken en önemli kriter nedir?',
-    answer:
-      'Sadece fiyat değil, yüzey hazırlığı, astar kalitesi, kullanılan boya türü, kat sayısı ve işin temiz teslim edilmesi birlikte değerlendirilmelidir.',
-  },
-  {
-    question: 'Niğde ikliminde hangi boya daha dayanıklıdır?',
-    answer:
-      'İç cephede silinebilir boya, dış cephede ise sıcaklık farklarına uyum sağlayan elastomerik dış cephe boyaları daha uzun ömürlü sonuç verir.',
-  },
-  {
-    question: 'Boya fiyatları neden evden eve değişir?',
-    answer:
-      'Metrekare, tavan yüksekliği, eski duvarın durumu, çatlak ve nem tamiri, astar kalitesi ve uygulanacak kat sayısı fiyatı doğrudan etkiler.',
-  },
+const tableOfContents = [
+  ['profesyonel-boya-hizmetleri', 'Profesyonel boya hizmetleri'],
+  ['ev-boyama-hizmeti', 'Ev boyama'],
+  ['daire-boyama-hizmeti', 'Daire boyama'],
+  ['ic-cephe-boyama', 'İç cephe'],
+  ['dis-cephe-boyama', 'Dış cephe'],
+  ['boya-fiyatlari', 'Boya fiyatları'],
+  ['sikca-sorulan-sorular', 'Sorular'],
 ];
+
+const slugify = (value) =>
+  value
+    .toLocaleLowerCase('tr')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ı/g, 'i')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const escapeHtml = (value) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const inlineMarkdown = (value) =>
+  escapeHtml(value)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(new RegExp(String.fromCharCode(96) + '(.+?)' + String.fromCharCode(96), 'g'), '<code>$1</code>');
+
+const renderTable = (rows) => {
+  const cells = rows.map((row) => row.split('|').slice(1, -1).map((cell) => inlineMarkdown(cell.trim())));
+  const [head, , ...body] = cells;
+  return '<div class="table-scroll"><table><thead><tr>' +
+    head.map((cell) => '<th>' + cell + '</th>').join('') +
+    '</tr></thead><tbody>' +
+    body.map((row) => '<tr>' + row.map((cell) => '<td>' + cell + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+};
+
+const contentMarkdown = articleMarkdown
+  .replace(/^#\s+Niğde Boya Ustası\s*/i, '')
+  .trim();
+
+const blocks = [];
+const lines = contentMarkdown.split('\n');
+let paragraph = [];
+let list = [];
+let orderedList = [];
+let table = [];
+
+const flushParagraph = () => {
+  if (paragraph.length) {
+    blocks.push('<p>' + inlineMarkdown(paragraph.join(' ')) + '</p>');
+    paragraph = [];
+  }
+};
+const flushList = () => {
+  if (list.length) {
+    blocks.push('<ul class="article-list">' + list.map((item) => '<li>' + inlineMarkdown(item) + '</li>').join('') + '</ul>');
+    list = [];
+  }
+  if (orderedList.length) {
+    blocks.push('<ol class="article-list numbered">' + orderedList.map((item) => '<li>' + inlineMarkdown(item) + '</li>').join('') + '</ol>');
+    orderedList = [];
+  }
+};
+const flushTable = () => {
+  if (table.length) {
+    blocks.push(renderTable(table));
+    table = [];
+  }
+};
+
+for (const line of lines) {
+  const trimmed = line.trim();
+  if (!trimmed) {
+    flushParagraph();
+    flushList();
+    flushTable();
+    continue;
+  }
+  if (trimmed.startsWith('|')) {
+    flushParagraph();
+    flushList();
+    table.push(trimmed);
+    continue;
+  }
+  if (table.length) flushTable();
+
+  const heading = trimmed.match(/^(#{2,3})\s+(.+)$/);
+  if (heading) {
+    flushParagraph();
+    flushList();
+    const level = heading[1].length;
+    const text = heading[2].trim();
+    const id = slugify(text);
+    blocks.push('<h' + level + ' id="' + id + '">' + inlineMarkdown(text) + '</h' + level + '>');
+    continue;
+  }
+
+  const bullet = trimmed.match(/^-\s+(.+)$/);
+  if (bullet) {
+    flushParagraph();
+    orderedList = [];
+    list.push(bullet[1]);
+    continue;
+  }
+
+  const numbered = trimmed.match(/^\d+\.\s+(.+)$/);
+  if (numbered) {
+    flushParagraph();
+    list = [];
+    orderedList.push(numbered[1]);
+    continue;
+  }
+
+  flushList();
+  paragraph.push(trimmed);
+}
+flushParagraph();
+flushList();
+flushTable();
+
+const insertIndex = Math.max(10, Math.floor(blocks.length * 0.42));
+blocks.splice(
+  insertIndex,
+  0,
+  '<figure class="wide-image"><img src="' + images.content + '" width="1200" height="800" alt="Niğde boya ustası iç cephe boya uygulaması" loading="lazy" /><figcaption>Niğde ev, daire ve iş yeri boyama uygulamalarında yüzey hazırlığı ile son kat uyumu sonucu belirler.</figcaption></figure>',
+);
+
+const articleHtml = blocks.join('\n');
+
+const faqMatches = [...articleMarkdown.matchAll(/\*\*(\d+)\.\s*(.+?)\*\*\n([^*#-][\s\S]*?)(?=\n\*\*\d+\.|\n---|$)/g)];
+const faq = faqMatches.slice(0, 25).map((match) => ({
+  question: match[2].trim(),
+  answer: match[3].trim().replace(/\s+/g, ' '),
+}));
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} ogImage={images.hero}>
@@ -53,19 +179,19 @@ const faq = [
     <article class="blog-hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Niğde boya ustası rehberi</p>
-          <h1>Niğde Boya Ustası: Evinizin Ömrünü Uzatan Doğru Tercih Nasıl Yapılır?</h1>
+          <p class="eyebrow">Niğde boya ustası</p>
+          <h1>Niğde Boya Ustası</h1>
           <p>
-            Niğde'de boya badana işi sadece duvar rengini değiştirmek değildir. Karasal iklim,
-            yüzey hazırlığı, astar seçimi ve usta işçiliği evinizin uzun yıllar temiz görünmesini belirler.
+            Niğde'de ev, daire, villa, ofis ve iş yeri boyama için yüzey hazırlığından son kontrole kadar
+            düzenli, temiz ve uzun ömürlü boya badana hizmeti.
           </p>
           <div class="hero-actions">
             <a class="button primary" href={whatsapp}>Ücretsiz Keşif Al</a>
-            <a class="button secondary" href={`tel:${phone}`}>Hemen Ara</a>
+            <a class="button secondary" href={'tel:' + phone}>Hemen Ara</a>
           </div>
         </div>
         <figure class="hero-image">
-          <img src={images.hero} width="1408" height="768" alt="Niğde boya ustası iç cephe boya uygulaması" />
+          <img src={images.hero} width="1200" height="800" alt="Niğde boya ustası profesyonel boya badana hizmeti" />
         </figure>
       </div>
     </article>
@@ -74,147 +200,24 @@ const faq = [
       <div class="container article-layout">
         <aside class="toc" aria-label="İçindekiler">
           <strong>İçindekiler</strong>
-          <a href="#dogru-usta">Doğru usta seçimi</a>
-          <a href="#boya-turleri">Boya türleri</a>
-          <a href="#fiyatlar">Fiyat kriterleri</a>
-          <a href="#uygulama">Uygulama aşamaları</a>
-          <a href="#hatalar">Sık hatalar</a>
-          <a href="#sss">Sorular</a>
+          {tableOfContents.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
         </aside>
 
         <div class="content">
-          <section id="dogru-usta">
-            <h2>Niğde boya ustası seçimi neden bu kadar önemli?</h2>
-            <p>
-              Niğde'de yaşayan herkes bilir: kışın iliklere işleyen soğuk, yazın ise güçlü sıcaklık
-              farkı evleri hem içten hem dıştan zorlar. Bu şartlarda sıradan bir boya işçiliği birkaç
-              yıl içinde çatlak, dökülme ve solan renk olarak kendini gösterebilir. Bu yüzden
-              <strong>Niğde boya ustası</strong> seçimi sadece estetik değil, evinizin ömrünü etkileyen
-              ciddi bir karardır.
-            </p>
-            <p>
-              Doğru ekip, “kim daha ucuza yapıyor?” sorusundan önce “hangi malzeme, hangi teknikle,
-              ne kadar dayanacak?” sorusuna cevap verir. Niğde dekorasyon projelerinde iyi sonuç,
-              alçı sıva tamiri, zımpara, astar ve son kat uygulamanın doğru sırayla yapılmasına bağlıdır.
-            </p>
-            <div class="note">
-              <strong>Kısa cevap:</strong> Usta boyacı Niğde aramasında karar verirken fiyatı değil,
-              teklifin içinde hangi hazırlıkların bulunduğunu karşılaştırın.
-            </div>
-          </section>
-
-          <figure class="wide-image">
-            <img src={images.prep} width="1408" height="768" alt="Usta boyacı Niğde yüzey hazırlık ve zımpara aşaması" />
-            <figcaption>Kalıcı boya sonucu için yüzey hazırlığı ve astar en az son kat boya kadar önemlidir.</figcaption>
-          </figure>
-
-          <section id="boya-turleri">
-            <h2>Niğde'de hangi boya türü daha dayanıklı?</h2>
-            <p>
-              Niğde'nin karasal iklimi, boya seçimini standart şehir uygulamalarından ayırır.
-              İç cephede silinebilir boya çoğu ev için en pratik tercihtir. Kışın kapalı kalan evlerde
-              nem, mutfak buharı, koridor trafiği ve günlük kullanım duvarları hızla kirletir. Silinebilir
-              iç cephe boya, özellikle çocuklu evlerde, mutfakta ve antrelerde uzun vadeli avantaj sağlar.
-            </p>
-            <p>
-              Dış cephede ise elastomerik boyalar öne çıkar. Niğde'nin yaz ve kış arasındaki sıcaklık
-              farkı duvarda genleşme ve büzülme oluşturur. Esnek dış cephe boyaları mikro çatlaklara
-              daha iyi uyum sağlar ve suyun yüzeye işlemesini azaltır. Bu nedenle deneyimli bir
-              <strong>Niğde boya ustası</strong>, iç cephe, dış cephe ve tavan için aynı ürünü önermez.
-            </p>
-            <div class="keyword-grid">
-              <span>Niğde dekorasyon</span>
-              <span>Niğde boya ustası</span>
-              <span>Usta boyacı Niğde</span>
-              <span>Niğde duvar kağıdı ustası</span>
-            </div>
-          </section>
-
-          <section id="fiyatlar">
-            <h2>Niğde boya fiyatları neye göre değişir?</h2>
-            <p>
-              Müşterilerin en sık sorduğu soru “metrekaresi ne kadar?” olur. Fakat dürüst bir teklif,
-              sadece metrekareye bakarak verilmez. Tavan yüksekliği, yüzey durumu, eski boya kalıntısı,
-              çatlak tamiri, nem izi, astar kalitesi ve uygulanacak kat sayısı fiyatı doğrudan etkiler.
-            </p>
-            <ul class="check-list">
-              <li><strong>Metrekare ve tavan yüksekliği:</strong> Geniş ve yüksek alanlar daha fazla malzeme ve işçilik ister.</li>
-              <li><strong>Yüzey durumu:</strong> Çatlak, kabarma veya nem varsa boya öncesi tamirat gerekir.</li>
-              <li><strong>Astar kalitesi:</strong> Kaliteli astar kullanılmadan yapılan boya kısa sürede solabilir.</li>
-              <li><strong>Kat sayısı:</strong> Tek kat ile iki kat uygulamanın sonucu ve maliyeti aynı değildir.</li>
-              <li><strong>İşçilik kalitesi:</strong> Deneyimli ekip aynı boyayla daha düzgün ve uzun ömürlü yüzey çıkarır.</li>
-            </ul>
-          </section>
-
-          <figure class="wide-image">
-            <img src={images.paint} width="1408" height="768" alt="Niğde boya ustası iç cephe boya badana uygulaması" />
-            <figcaption>Boya badana işinde düzgün rulo izi, doğru kat arası bekleme ve temiz kenar geçişleri sonucu belirler.</figcaption>
-          </figure>
-
-          <section id="uygulama">
-            <h2>Profesyonel boya uygulaması hangi aşamalardan oluşur?</h2>
-            <ol class="steps">
-              <li>
-                <strong>Mobilya ve zemin koruması</strong>
-                <p>Mobilyalar naylonla kapatılır, zemin branda ile korunur. Temiz teslimin ilk adımı budur.</p>
-              </li>
-              <li>
-                <strong>Yüzey hazırlığı</strong>
-                <p>Eski boya kalıntısı, çatlak ve nem lekeleri tespit edilir; macun ve zımpara ile pürüzsüz yüzey hazırlanır.</p>
-              </li>
-              <li>
-                <strong>Astar çekimi</strong>
-                <p>Astar, boyanın duvara tutunmasını ve rengin homojen görünmesini sağlar. Bu adım atlanmamalıdır.</p>
-              </li>
-              <li>
-                <strong>Son kat uygulama</strong>
-                <p>Seçilen iç mekan boya rengine göre genellikle iki kat uygulama yapılır ve katlar arasında kuruma süresi beklenir.</p>
-              </li>
-            </ol>
-          </section>
-
-          <section id="hatalar">
-            <h2>Sık yapılan boya hataları</h2>
-            <p>
-              Niğde'de boya işlerinde en sık görülen hata, duvar hazırlığına yeterince zaman ayrılmamasıdır.
-              Zımpara yapılmadan, nem lekesi kapatılmadan veya astar atlanarak yapılan işler ilk gün iyi görünse
-              bile kısa sürede sorun çıkarır.
-            </p>
-            <ul class="mistakes">
-              <li>Boya kokusundan kaçmak için evi hiç havalandırmamak</li>
-              <li>Tek kat uygulamayı yeterli sanmak</li>
-              <li>Katlar arasında kuruma süresini beklememek</li>
-              <li>Ucuz astar kullanarak uzun vadeli dayanıklılığı düşürmek</li>
-              <li>Duvar kağıdı uygulanacak yüzeyi boya gibi hazırlamamak</li>
-            </ul>
-          </section>
-
-          <figure class="wide-image">
-            <img src={images.finish} width="1408" height="768" alt="Niğde boya ustası son kat boya uygulaması ve temiz teslim" />
-            <figcaption>Son kat sonrası düzgün kontrol, temiz kenarlar ve alanın toparlanması profesyonel işçiliğin parçasıdır.</figcaption>
-          </figure>
-
+          <div class="intro-card">
+            <span>Odak anahtar kelime</span>
+            <strong>Niğde boya ustası</strong>
+          </div>
+          <Fragment set:html={articleHtml} />
           <section class="cta-box">
-            <h2>Niğde'de boya badana için ücretsiz keşif alın</h2>
+            <h2>Niğde boya badana için ücretsiz keşif alın</h2>
             <p>
-              Niğde boya ustası, alçı sıva, boya badana veya Niğde duvar kağıdı ustası arıyorsanız,
-              birkaç fotoğraf ve konum bilgisiyle ön değerlendirme yapabiliriz. İhtiyacınıza göre
-              malzeme, metraj ve uygulama süresini netleştirelim.
+              Niğde boya ustası, alçı sıva, dış cephe boya veya duvar kağıdı uygulaması için konum ve birkaç fotoğrafla hızlı ön değerlendirme yapabiliriz.
             </p>
             <div>
               <a class="button primary" href={whatsapp}>WhatsApp'tan Yaz</a>
-              <a class="button secondary" href={`tel:${phone}`}>Telefonla Ara</a>
+              <a class="button secondary" href={'tel:' + phone}>Telefonla Ara</a>
             </div>
-          </section>
-
-          <section id="sss" class="faq-section">
-            <h2>Niğde boya ustası hakkında sık sorulan sorular</h2>
-            {faq.map((item) => (
-              <details>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
           </section>
         </div>
       </div>
@@ -225,9 +228,9 @@ const faq = [
 <script type="application/ld+json" set:html={JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Niğde Boya Ustası: Evinizin Ömrünü Uzatan Doğru Tercih Nasıl Yapılır?',
+  headline: title,
   description,
-  image: `https://www.nigdemdekorasyon.com${images.hero}`,
+  image: 'https://www.nigdemdekorasyon.com' + images.hero,
   author: {
     '@type': 'Organization',
     name: 'Niğde Dekorasyon',
@@ -236,23 +239,68 @@ const faq = [
     '@type': 'Organization',
     name: 'Niğde Dekorasyon',
   },
-  datePublished: '2026-07-07',
-  dateModified: '2026-07-07',
+  datePublished: '2026-07-27',
+  dateModified: '2026-07-27',
   mainEntityOfPage: canonical,
 })} />
 
 <script type="application/ld+json" set:html={JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
+  '@type': 'LocalBusiness',
+  name: 'Niğde Dekorasyon',
+  image: 'https://www.nigdemdekorasyon.com' + images.hero,
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Niğde',
+    addressRegion: 'Niğde',
+    addressCountry: 'TR',
+  },
+  areaServed: ['Niğde Merkez', 'Bor', 'Altunhisar', 'Çamardı', 'Çiftlik', 'Ulukışla'],
+  telephone: phone,
+  priceRange: '$$',
+  url: canonical,
 })} />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Ana Sayfa',
+      item: 'https://www.nigdemdekorasyon.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Hizmetler',
+      item: 'https://www.nigdemdekorasyon.com/hizmetlerimiz/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Niğde Boya Ustası',
+      item: canonical,
+    },
+  ],
+})} />
+
+{faq.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  })} />
+)}
 
 <style>
   .article-top {
@@ -304,7 +352,7 @@ const faq = [
   .hero-copy h1 {
     margin: 0;
     color: #073d59;
-    font-size: clamp(2.7rem, 5vw, 5.2rem);
+    font-size: clamp(2.9rem, 5vw, 5.4rem);
     line-height: 1.02;
   }
 
@@ -321,7 +369,8 @@ const faq = [
     margin-top: 28px;
   }
 
-  .hero-image {
+  .hero-image,
+  .wide-image {
     margin: 0;
     overflow: hidden;
     border-radius: 6px;
@@ -331,7 +380,7 @@ const faq = [
   .hero-image img,
   .wide-image img {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
   }
 
@@ -360,29 +409,35 @@ const faq = [
 
   .toc strong {
     color: #073d59;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
 
   .toc a {
-    color: #65757d;
-    font-size: 14px;
-    font-weight: 800;
+    color: #5f7078;
+    font-size: 0.93rem;
+    font-weight: 700;
   }
 
   .content {
-    color: #334850;
-    font-size: 1.05rem;
+    color: #42525a;
+    font-size: 1.04rem;
   }
 
-  .content section {
-    scroll-margin-top: 24px;
+  .content h2,
+  .content h3 {
+    color: #073d59;
+    line-height: 1.18;
+    scroll-margin-top: 28px;
   }
 
   .content h2 {
-    margin: 0 0 18px;
-    color: #073d59;
-    font-size: clamp(2rem, 3vw, 3rem);
-    line-height: 1.08;
+    margin: 44px 0 14px;
+    font-size: clamp(1.7rem, 3vw, 2.45rem);
+  }
+
+  .content h3 {
+    margin: 30px 0 12px;
+    font-size: 1.45rem;
   }
 
   .content p {
@@ -393,150 +448,127 @@ const faq = [
     color: #073d59;
   }
 
-  .note {
-    margin: 28px 0;
-    padding: 22px 24px;
-    border-left: 5px solid #ef5855;
-    background: #f6f8f8;
-    color: #445860;
-    font-weight: 700;
+  .intro-card,
+  .cta-box {
+    padding: 28px;
+    border-radius: 6px;
+    background: #073d59;
+    color: #fff;
+  }
+
+  .intro-card {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 34px;
+    background: #f45d5d;
+  }
+
+  .intro-card span {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .intro-card strong {
+    color: #fff;
+    font-size: 1.45rem;
+  }
+
+  .article-list {
+    margin: 16px 0 26px;
+    padding-left: 20px;
+  }
+
+  .article-list li {
+    margin-bottom: 10px;
   }
 
   .wide-image {
-    margin: 44px 0;
+    margin: 38px 0;
+    background: #fff;
   }
 
-  .wide-image img {
-    border-radius: 6px;
-  }
-
-  figcaption {
-    margin-top: 10px;
-    color: #74828a;
+  .wide-image figcaption {
+    padding: 13px 16px 15px;
+    color: #6a777d;
     font-size: 0.92rem;
   }
 
-  .keyword-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin: 28px 0 44px;
-  }
-
-  .keyword-grid span {
-    padding: 14px 16px;
-    border-radius: 5px;
-    background: #073d59;
-    color: #fff;
-    font-weight: 900;
-  }
-
-  .check-list,
-  .mistakes {
-    display: grid;
-    gap: 12px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .check-list li,
-  .mistakes li {
-    padding: 16px 18px;
-    border-radius: 5px;
-    background: #f6f8f8;
-  }
-
-  .check-list li::before,
-  .mistakes li::before {
-    content: "";
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 10px;
-    border-radius: 50%;
-    background: #ef5855;
-  }
-
-  .steps {
-    display: grid;
-    gap: 16px;
-    margin: 28px 0 44px;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-  }
-
-  .steps li {
-    position: relative;
-    padding: 24px 24px 24px 72px;
-    border: 1px solid #e4ebee;
+  .table-scroll {
+    overflow-x: auto;
+    margin: 26px 0 34px;
+    border: 1px solid #e1e8eb;
     border-radius: 6px;
     background: #fff;
   }
 
-  .steps li::before {
-    position: absolute;
-    left: 22px;
-    top: 22px;
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border-radius: 4px;
-    background: #ef5855;
-    color: #fff;
-    counter-increment: step;
-    content: counter(step);
-    font-weight: 900;
+  table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
   }
 
-  .steps p {
-    margin: 8px 0 0;
+  th,
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e8eef0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: #073d59;
+    background: #f6f8f8;
+    font-size: 0.92rem;
   }
 
   .cta-box {
-    margin: 50px 0;
-    padding: 36px;
-    border-radius: 6px;
-    background: #073d59;
-    color: #fff;
+    margin-top: 44px;
   }
 
-  .cta-box h2 {
-    color: #fff;
-  }
-
+  .cta-box h2,
   .cta-box p {
-    color: rgba(255, 255, 255, 0.78);
-  }
-
-  .cta-box .button.secondary {
-    background: rgba(255, 255, 255, 0.12);
     color: #fff;
-    border-color: rgba(255, 255, 255, 0.22);
   }
 
-  .faq-section details {
-    margin-top: 12px;
-    border: 1px solid #e4ebee;
-    border-radius: 6px;
-    background: #fff;
-  }
-
-  .faq-section summary {
-    cursor: pointer;
-    padding: 18px 20px;
-    color: #073d59;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 4px;
+    font-size: 0.92rem;
     font-weight: 900;
   }
 
-  .faq-section details p {
-    padding: 0 20px 18px;
+  .button.primary {
+    background: #f45d5d;
+    color: #fff;
   }
 
-  @media (max-width: 920px) {
+  .button.secondary {
+    border: 1px solid rgba(7, 61, 89, 0.22);
+    color: #073d59;
+    background: #fff;
+  }
+
+  .cta-box .button.secondary {
+    border-color: rgba(255, 255, 255, 0.48);
+    color: #fff;
+    background: transparent;
+  }
+
+  @media (max-width: 900px) {
+    .top-inner,
     nav {
-      display: none;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      width: 190px;
+      height: 58px;
     }
 
     .hero-grid,
@@ -549,31 +581,23 @@ const faq = [
     }
   }
 
-  @media (max-width: 640px) {
-    .blog-hero {
-      padding: 46px 0;
+  @media (max-width: 560px) {
+    nav {
+      gap: 14px;
+      font-size: 0.82rem;
     }
 
-    .brand {
-      width: 176px;
-      height: 55px;
+    .blog-hero {
+      padding: 48px 0;
+    }
+
+    .article-wrap {
+      padding: 42px 0 64px;
     }
 
     .hero-copy h1 {
-      font-size: 2.55rem;
-    }
-
-    .keyword-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .cta-box {
-      padding: 26px 20px;
-    }
-
-    .hero-actions,
-    .cta-box div {
-      flex-direction: column;
+      font-size: 2.75rem;
     }
   }
 </style>
+
